@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Bank AI Match Challenge</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#070b2d,#101a56);
+color:white;
+margin:0;
+padding:0;
+}
+.header{
+text-align:center;
+padding:20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(10px);
+}
+.logo{height:70px;}
+.container{max-width:1200px;margin:auto;padding:20px;}
+.card{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+border-radius:16px;
+padding:20px;
+margin-bottom:20px;
+}
+h1{color:#fff;}
+.score{font-size:22px;font-weight:bold;color:#6ee7ff;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.usecase{
+background:#fff;color:#111;padding:12px;border-radius:10px;
+margin-bottom:10px;font-weight:600;
+}
+select{
+width:100%;padding:10px;border-radius:8px;border:none;
+margin-top:8px;
+}
+button{
+background:#00b7ff;color:white;border:none;padding:12px 25px;
+border-radius:10px;font-size:16px;cursor:pointer;
+}
+button:hover{opacity:.9;}
+.result{margin-top:20px;font-size:18px;}
+.badge{display:inline-block;padding:8px 14px;border-radius:30px;background:#1d4ed8;margin-top:10px;}
+.timer{font-size:24px;color:#ffd166;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="header">
+<img class="logo" src="data:image/png;base64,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" />
+<h1>AI Match Challenge</h1>
+<p>Game-Based Knowledge Check for Banking AI Applications</p>
+</div>
+
+<div class="container">
+<div class="card">
+<h2>Mission</h2>
+<p>Match each banking use case with the correct AI type before the timer ends.</p>
+<div class="timer" id="timer">03:00</div>
+<div class="badge">+20 XP for every correct answer</div>
+</div>
+
+<div class="grid">
+<div>
+<div class="usecase">
+1. Detecting fraud by scoring transactions in real time
+<select id="q1">
+<option value="">Choose AI Type</option>
+<option>E. Predictive AI</option>
+<option>A. Machine Learning</option>
+<option>B. Computer Vision</option>
+<option>C. Natural Language Processing</option>
+<option>D. Generative AI</option>
+</select>
+</div>
+
+<div class="usecase">
+2. Verifying identity from a passport photo
+<select id="q2">
+<option value="">Choose AI Type</option>
+<option>E. Predictive AI</option>
+<option>A. Machine Learning</option>
+<option>B. Computer Vision</option>
+<option>C. Natural Language Processing</option>
+<option>D. Generative AI</option>
+</select>
+</div>
+
+<div class="usecase">
+3. Recommending the next best product for each customer
+<select id="q3">
+<option value="">Choose AI Type</option>
+<option>E. Predictive AI</option>
+<option>A. Machine Learning</option>
+<option>B. Computer Vision</option>
+<option>C. Natural Language Processing</option>
+<option>D. Generative AI</option>
+</select>
+</div>
+
+<div class="usecase">
+4. Drafting client reports and personalized emails from data
+<select id="q4">
+<option value="">Choose AI Type</option>
+<option>E. Predictive AI</option>
+<option>A. Machine Learning</option>
+<option>B. Computer Vision</option>
+<option>C. Natural Language Processing</option>
+<option>D. Generative AI</option>
+</select>
+</div>
+
+<div class="usecase">
+5. Analyzing customer complaints for themes and sentiment
+<select id="q5">
+<option value="">Choose AI Type</option>
+<option>E. Predictive AI</option>
+<option>A. Machine Learning</option>
+<option>B. Computer Vision</option>
+<option>C. Natural Language Processing</option>
+<option>D. Generative AI</option>
+</select>
+</div>
+</div>
+
+<div class="card">
+<h3>AI Types</h3>
+<p><b>A.</b> Machine Learning</p>
+<p><b>B.</b> Computer Vision</p>
+<p><b>C.</b> Natural Language Processing</p>
+<p><b>D.</b> Generative AI</p>
+<p><b>E.</b> Predictive AI</p>
+
+<button onclick="checkAnswers()">Submit Answers</button>
+<div class="result" id="result"></div>
+</div>
+</div>
+</div>
+
+<script>
+let time = 180;
+const timer = setInterval(()=>{
+time--;
+let m = String(Math.floor(time/60)).padStart(2,'0');
+let s = String(time%60).padStart(2,'0');
+document.getElementById('timer').innerText=`${m}:${s}`;
+if(time<=0) clearInterval(timer);
+},1000);
+
+function checkAnswers(){
+const answers = {
+q1:"E. Predictive AI",
+q2:"B. Computer Vision",
+q3:"A. Machine Learning",
+q4:"D. Generative AI",
+q5:"C. Natural Language Processing"
+};
+
+let score=0;
+for(let q in answers){
+if(document.getElementById(q).value===answers[q]) score++;
+}
+
+let xp=score*20;
+let rank="AI Explorer";
+if(score>=4) rank="AI Practitioner";
+if(score===5) rank="AI Champion";
+
+document.getElementById("result").innerHTML=
+`<div class='score'>Score: ${score} / 5</div>
+ <div>XP Earned: ${xp}</div>
+ <div><b>Rank:</b> ${rank}</div>
+ <hr>
+ <h3>Debrief</h3>
+ <ul>
+ <li>Different AI types solve different business problems.</li>
+ <li>Most enterprise AI solutions combine multiple AI capabilities.</li>
+ <li>Banking AI focuses on efficiency, risk reduction, customer experience, and personalization.</li>
+ </ul>`;
+}
+</script>
+</body>
+</html>
